@@ -7,7 +7,7 @@ const isDev = process.env.NODE_ENV === "development";
 
 const start = async () => {
   try {
-    await app.listen({ port: port });
+    await app.listen({ port });
 
     console.log("\n-------------------------------------------");
     console.log(`  ● Server is running on port ${port}!`);

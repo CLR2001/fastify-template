@@ -9,5 +9,13 @@ export const buildApp = (): FastifyInstance => {
     return { status: "ok" };
   });
 
+  app.route({
+    method: ["GET", "HEAD"],
+    url: "/health",
+    handler: async () => {
+      return { status: "ok" };
+    },
+  });
+
   return app;
 };
