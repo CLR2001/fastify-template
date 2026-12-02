@@ -5,8 +5,15 @@ export const buildApp = (): FastifyInstance => {
     logger: true,
   });
 
-  app.get("/health", async () => {
-    return { status: "ok" };
+  app.route({
+    method: ["GET", "HEAD"],
+    url: "/",
+    handler: async () => {
+      return {
+        ok: true,
+        message: "API is running",
+      };
+    },
   });
 
   app.route({
@@ -15,6 +22,10 @@ export const buildApp = (): FastifyInstance => {
     handler: async () => {
       return { status: "ok" };
     },
+  });
+
+  app.get("/ping", async (request, reply) => {
+    return "pong\n";
   });
 
   return app;
